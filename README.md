@@ -4,7 +4,7 @@ Aplicativo de finanças pessoais em português, com cadastro individual. Cada co
 
 ## Atualizar uma instalação existente
 
-Antes de iniciar a nova versão, execute `npm run db:init` com as variáveis de conexão do Caderno. O comando cria a tabela de contas e atualiza a coluna de conta dos lançamentos existentes, preservando seus valores.
+Ao iniciar, o Caderno cria as tabelas ausentes e atualiza a coluna de conta dos lançamentos antigos, preservando seus valores. O usuário MySQL precisa das permissões CREATE e ALTER para essa atualização. Para antecipar a migração, execute `npm run db:init` com as mesmas variáveis de conexão.
 
 Se você usa o phpMyAdmin, importe `db/schema.sql` no banco existente e execute `ALTER TABLE entries MODIFY account VARCHAR(64) NOT NULL;` na aba SQL. Em seguida, publique o código da branch `main`.
 

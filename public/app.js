@@ -8,7 +8,6 @@ const make = (tag, value) => {
 const money = cents => new Intl.NumberFormat('pt-BR', {style:'currency',currency:'BRL'}).format(cents/100);
 const today = () => new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 const palette = ['#e9dff2','#fae4ef','#deebf8','#dcf0e4','#dff0f1','#fce8d9','#e4e6fc','#faf0d8','#eee9df'];
-const icons = ['🍞','🏡','🚗','🎟️','🩺','📚','🛍️','🧾','📦'];
 let accounts = ['Conta corrente','Cartão de crédito'];
 const {groups, normal, categoryMatches} = window.financeCategories;
 const form = $('entry-form');
@@ -75,7 +74,7 @@ function chart(rows) {
     bar.className = 'fill';
     bar.style.width = (value/data[0].value*100)+'%';
     bar.style.backgroundColor = palette[i];
-    row.append(bar,make('span',icons[i]+'　'+name),make('strong',money(value)));
+    row.append(bar,make('span',name),make('strong',money(value)));
     return row;
   }));
   if (!data.length) root.append(make('p','Nenhuma despesa neste mês.'));

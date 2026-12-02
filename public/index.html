@@ -6,15 +6,17 @@
 <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body class="ledger">
-<header class="mast"><div class="wordmark"><span aria-hidden="true">▤</span> Caderno</div>
+<header class="mast"><div class="wordmark"><span aria-hidden="true"></span>Caderno</div>
 <details class="menu"><summary>Perfil ▾</summary><div><span id="user-email"></span><button id="voice">Anotar por voz</button><button id="demo">Carregar exemplo</button><button id="clear-demo" hidden>Remover exemplos</button><button id="logout">Sair</button></div></details></header>
 <main class="sheet" aria-label="Minhas finanças">
 <section id="overview">
 <div class="summary"><h1>Saldo do mês</h1><strong id="balance"></strong>
 <label class="account-picker"><select id="scope" aria-label="Conta do resumo"><option value="">Todas as contas</option></select></label></div>
 <div class="period"><button id="prev" aria-label="Mês anterior">‹</button><label><span id="month-label"></span><input id="month" type="month" aria-label="Escolher mês"></label><button id="next" aria-label="Próximo mês">›</button></div>
-<h2>Totais</h2><div class="total income"><span>💵　Receitas</span><strong id="income"></strong></div>
-<div class="total expense"><span>💸　Despesas</span><strong id="expense"></strong></div>
+<div class="totals" role="group" aria-label="Totais do mês">
+  <div class="total income"><span><i aria-hidden="true">↙</i> Receitas</span><strong id="income"></strong></div>
+  <div class="total expense"><span><i aria-hidden="true">↗</i> Despesas</span><strong id="expense"></strong></div>
+</div>
 <h2>Despesas por categoria</h2><div id="expense-chart"></div>
 </section>
 <section id="entries" hidden><h1>Lançamentos</h1><div class="filters"><select id="account-filter" aria-label="Filtrar por conta"></select><select id="type-filter" aria-label="Filtrar por tipo"><option value="">Todos os tipos</option><option value="income">Receitas</option><option value="expense">Despesas</option></select></div><div id="transactions"></div><p class="empty" id="empty">Nenhum lançamento encontrado.</p></section>

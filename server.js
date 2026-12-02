@@ -2,16 +2,13 @@
 const nodemailer = require('nodemailer');
 const {createPool,settings} = require('./config');
 const {createApp} = require('./app');
+const {initializeDatabase} = require('./db/initialize');
 
 async function main() {
   const config = settings();
   const db = createPool();
   try {
-    await db.execute('SELECT id FROM users LIMIT 0');
-    await db.execute('SELECT id FROM entries LIMIT 0');
-    await db.execute('SELECT token_hash FROM sessions LIMIT 0');
-    await db.execute('SELECT token_hash FROM password_resets LIMIT 0');
-    await db.execute('SELECT period FROM rate_limits LIMIT 0');
+    await initializeDatabase(db);
   } catch (error) {
     await db.end();
     throw error;
@@ -23,7 +20,8 @@ async function main() {
   }) : null;
   const app = createApp({db,config,sendRecovery});
   const server = app.listen(Number(process.env.PORT || 3000),'0.0.0.0',()=>{
-    console.log('Caderno escutando na porta '+server.address().port+'.');
+    const address = server.address();
+    console.log(address?.port ? 'Caderno escutando na porta '+address.port+'.' : 'Caderno iniciado.');
   });
   server.requestTimeout = 30000;
 
