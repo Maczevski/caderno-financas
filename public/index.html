@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caderno · Finanças pessoais</title>
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body class="ledger">
+<header class="mast"><div class="wordmark"><span aria-hidden="true">▤</span> Caderno</div>
+<details class="menu"><summary>Perfil ▾</summary><div><span id="user-email"></span><button id="voice">Anotar por voz</button><button id="demo">Carregar exemplo</button><button id="clear-demo" hidden>Remover exemplos</button><button id="logout">Sair</button></div></details></header>
+<main class="sheet" aria-label="Minhas finanças">
+<section id="overview">
+<div class="summary"><h1>Saldo do mês</h1><strong id="balance"></strong>
+<label class="account-picker"><select id="scope" aria-label="Conta do resumo"><option value="">Todas as contas</option></select></label></div>
+<div class="period"><button id="prev" aria-label="Mês anterior">‹</button><label><span id="month-label"></span><input id="month" type="month" aria-label="Escolher mês"></label><button id="next" aria-label="Próximo mês">›</button></div>
+<h2>Totais</h2><div class="total income"><span>💵　Receitas</span><strong id="income"></strong></div>
+<div class="total expense"><span>💸　Despesas</span><strong id="expense"></strong></div>
+<h2>Despesas por categoria</h2><div id="expense-chart"></div>
+</section>
+<section id="entries" hidden><h1>Lançamentos</h1><div class="filters"><select id="account-filter" aria-label="Filtrar por conta"></select><select id="type-filter" aria-label="Filtrar por tipo"><option value="">Todos os tipos</option><option value="income">Receitas</option><option value="expense">Despesas</option></select></div><div id="transactions"></div><p class="empty" id="empty">Nenhum lançamento encontrado.</p></section>
+<section id="assistant" hidden><h1>Assistente financeiro</h1><div class="card chat">
+<p id="chat-mode" class="small"></p>
+<div class="messages" id="messages" role="log" aria-live="polite"><p class="bubble">Olá! Posso calcular totais por categoria, mês e meio de pagamento com base nos seus lançamentos.</p></div>
+<div class="actions suggestions"><button>Quanto já gastei de alimentação neste mês?</button><button>Qual foi o total de entradas no mês passado?</button><button>Qual é meu saldo?</button></div>
+<form class="chat-form" id="chat-form"><input id="question" maxlength="500" aria-label="Sua pergunta" required placeholder="Pergunte sobre seus lançamentos"><button class="primary">Enviar</button></form>
+</div>
+</section>
+<p class="status" id="notice" role="status"></p>
+</main>
+<div class="dock"><nav aria-label="Páginas"><button data-page="overview" aria-current="page"><b>⌂</b>Resumo</button><button data-page="entries"><b>⇄</b>Lançamentos</button><button data-page="assistant"><b>✧</b>Assistente</button></nav><button id="new" aria-label="Novo lançamento">+</button></div>
+<dialog id="editor" aria-label="Lançamento"><form id="entry-form">
+<div class="editor-tools"><button type="button" id="close" aria-label="Fechar">×</button><button class="primary" aria-label="Salvar lançamento">✓</button></div>
+<p class="status" id="voice-status" role="status" hidden></p>
+<div class="entry-main"><input name="description" aria-label="Descrição" required maxlength="100" placeholder="Em que você gastou?"><label class="amount">R$ <input name="amount" aria-label="Valor em reais" required inputmode="decimal" placeholder="0"></label>
+<select name="type" aria-label="Tipo de lançamento"><option value="expense">↙ Despesa</option><option value="income">↗ Receita</option></select></div>
+<label class="detail">Conta<select name="account" required></select></label>
+<label class="detail">Categoria<select name="category" required></select></label>
+<label class="detail">Data<input name="date" type="date" required></label>
+<p class="status" id="form-status" role="status"></p><button type="button" class="danger" id="delete" hidden>Excluir lançamento</button>
+</form></dialog>
+<dialog id="account-dialog" aria-labelledby="account-title"><form id="account-form"><h2 id="account-title">Nova conta</h2><label>Nome da conta<input name="name" placeholder="Ex.: Sicredi" required maxlength="64"></label><p class="status" id="account-status" role="status"></p><div class="actions"><button type="button" id="cancel-account">Cancelar</button><button class="primary">Adicionar conta</button></div></form></dialog>
+<script defer src="/assets/finance.js"></script><script defer src="/assets/app.js"></script>
+</body></html>

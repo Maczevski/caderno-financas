@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caderno · Minha conta</title>
+<link rel="stylesheet" href="/assets/style.css">
+<script defer src="/assets/auth.js"></script>
+</head>
+<body>
+<main class="auth-main">
+<section class="card auth-card">
+<div class="hero-icon" aria-hidden="true">▤</div>
+<h1 id="auth-title">Entrar no Caderno</h1>
+<p id="auth-subtitle" class="sub">Acesse sua conta para acompanhar suas finanças.</p>
+<form id="auth-form">
+<label id="email-label">E-mail<input name="email" type="email" maxlength="254" autocomplete="username" required></label>
+<label id="password-label">Senha<input name="password" type="password" autocomplete="current-password" maxlength="256" required></label>
+<button id="auth-submit" class="primary">Entrar</button>
+</form>
+<p id="auth-status" class="status" role="status"></p>
+<nav class="auth-links" aria-label="Opções de conta">
+<a id="login-link" href="/login" hidden>Voltar ao login</a>
+<a id="register-link" href="/cadastro">Criar conta</a>
+<a id="forgot-link" href="/recuperar-senha">Esqueci minha senha</a>
+</nav>
+</section>
+</main>
+</body>
+</html>

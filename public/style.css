@@ -1,0 +1,73 @@
+:root{--ink:#202621;--muted:#667068;--line:#e4e8e4;--paper:white;--side:#f3f5f2;--green:#24573e;--red:#9f4941;--soft:#eaf4ec}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px "DM Sans",system-ui,sans-serif}
+button,input,select{font:inherit;color:inherit}
+button,input,select,summary{border:1px solid var(--line);border-radius:12px;background:white;padding:10px 14px}
+button,select,summary{cursor:pointer}
+button:hover,summary:hover{background:var(--side)}
+:focus-visible{outline:3px solid #50946a;outline-offset:2px}
+button:disabled{opacity:.6;cursor:wait}
+[hidden]{display:none!important}
+h1,h2,p{margin:0}
+.card{border:1px solid var(--line);padding:20px;border-radius:18px;background:white}
+.primary,#new{background:var(--green);color:white}
+.primary:hover,#new:hover{background:#194730}
+.danger{color:var(--red)}
+.actions,.filters,.chat-form{display:flex;gap:8px;flex-wrap:wrap}
+.small,.status,.empty,.detail,.menu #user-email{color:var(--muted)}
+.status,.empty{margin:12px 0}
+.mast,.sheet{max-width:620px;margin:auto;padding-inline:22px}
+.mast{display:flex;align-items:center;justify-content:space-between;height:70px}
+.wordmark{font-weight:740;letter-spacing:-.04em;font-size:21px}
+.wordmark span{display:inline-grid;place-items:center;background:#244e38;color:white;border-radius:9px;width:30px;height:30px;font-size:19px;margin-right:4px}
+.menu{position:relative;z-index:2}
+.menu summary{list-style:none;border:0;background:var(--side);font-size:14px}
+.menu>div{position:absolute;right:0;top:44px;width:220px;display:grid;gap:6px;padding:12px;background:white;border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 32px #183c2512}
+.menu #user-email{padding:5px;overflow-wrap:anywhere;font-size:13px}
+.sheet{padding-bottom:120px}
+.summary{text-align:center;padding:25px 0 20px}
+.summary h1,#overview h2{text-transform:uppercase;font-size:12px;font-weight:650;letter-spacing:.09em;color:var(--muted)}
+#balance{display:block;font-size:clamp(32px,9vw,56px);letter-spacing:-.05em;font-weight:650;margin:4px 0;overflow-wrap:anywhere}
+.account-picker select,.entry-main select{border:0;background:var(--side);border-radius:24px;padding:8px 12px;max-width:100%}
+.account-picker select{font-size:13px}
+.period{display:flex;align-items:center;justify-content:space-between;background:#f4f5f3;border-radius:20px}
+.period button{border:0;background:transparent;font-size:25px;padding:2px 18px;min-height:44px}
+.period label{position:relative;text-transform:capitalize;font-weight:550}
+.period input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}
+.period label:focus-within{outline:2px solid var(--green)}
+#overview h2{margin:26px 0 11px}
+.total,.category,.transaction{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:15px 18px;border-radius:18px;margin-bottom:8px;min-height:56px}
+.total strong,.category strong{font-size:clamp(16px,4vw,22px);letter-spacing:-.035em}
+.income{background:#e7f7ec;color:#247441}.expense{background:#fff7df}
+.category{position:relative;isolation:isolate}.fill{position:absolute;z-index:-1;inset:0 auto 0 0;border-radius:18px}
+#expense-chart>p{background:#faf9f7;color:var(--muted);border-radius:16px;padding:20px}
+.dock{position:fixed;z-index:1;bottom:max(14px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(calc(100% - 28px),580px);display:flex;gap:10px}
+.dock nav{flex:1;display:flex;padding:4px;background:#f4f5f3;border-radius:40px;box-shadow:0 2px 10px #12231724}
+.dock nav button{flex:1;display:grid;place-items:center;gap:1px;font-size:11px;border:0;border-radius:30px;background:transparent;padding:4px;color:#647067}
+.dock nav b{font-size:20px;line-height:1}.dock nav [aria-current]{color:#203c29;background:white}
+#new{width:54px;height:54px;border-radius:50%;border:0;font-size:30px;padding:0;box-shadow:0 3px 8px #16362130}
+#entries h1,#assistant h1{margin:22px 0;font-size:27px}.filters{margin-bottom:12px}.filters select{max-width:100%}
+.transaction{width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:12px 0}.transaction span{overflow-wrap:anywhere}.transaction small{display:block;font-size:12px;color:var(--muted);margin-top:4px}.transaction strong{white-space:nowrap}
+.messages{display:grid;gap:8px;min-height:120px;max-height:45vh;overflow:auto;margin:14px 0}.bubble{padding:12px;background:var(--soft);border-radius:12px;white-space:pre-line;align-self:start}.bubble.mine{background:var(--side);justify-self:end}
+.suggestions button{font-size:12px}.chat-form{margin-top:12px}.chat-form input{flex:1;min-width:100px}
+dialog{width:min(480px,96vw);border:1px solid var(--line);border-radius:24px;padding:24px;color:var(--ink);max-height:94dvh}
+dialog::backdrop{background:#16271c55}
+.editor-tools{display:flex;justify-content:space-between}.editor-tools button{width:46px;height:46px;border-radius:50%;font-size:25px;padding:0}
+.entry-main{display:grid;justify-items:center;gap:12px;margin:clamp(34px,10vh,100px) 0 25px}
+.entry-main input{border:0;padding:0;text-align:center;width:100%;font-weight:600;font-size:22px;min-width:0}
+.amount{display:flex;align-items:baseline;justify-content:center;gap:5px;font-size:30px;font-weight:650;max-width:100%}
+.amount input{width:7ch;min-width:1ch;max-width:80%;font-size:clamp(34px,9vw,56px);letter-spacing:-.04em}
+@supports(field-sizing:content){.amount input{field-sizing:content;width:auto}}
+.entry-main select{margin-top:16px}
+.detail{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);min-height:54px}
+.detail select,.detail input{border:0;max-width:72%;min-width:0;text-align:right;color:var(--ink);background:white}
+#account-form label{display:grid;gap:8px;margin:20px 0}
+@media(max-width:520px){.mast{height:52px}.summary{padding-top:14px}.mast,.sheet{padding-inline:16px}#editor{width:100%;height:100dvh;max-width:100%;max-height:100dvh;margin:0;border:0;border-radius:0;padding:18px}.entry-main{margin-top:clamp(38px,17dvh,170px)}}
+.auth-main{min-height:100vh;display:grid;align-items:center;justify-items:center;padding:22px;background:var(--side)}
+.auth-card{width:min(100%,440px);padding:26px}
+.auth-card h1{font-size:clamp(32px,8vw,44px)}
+.auth-card label{display:grid;gap:6px;margin:15px 0}
+.auth-card form{margin:17px 0}
+.auth-card form button{width:100%}
+.auth-links{display:flex;flex-wrap:wrap;gap:14px}
+.auth-links a{color:var(--green);text-underline-offset:3px}

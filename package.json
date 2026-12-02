@@ -1,0 +1,22 @@
+{
+  "name": "caderno",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Caderno de finanças pessoais multiusuário",
+  "main": "server.js",
+  "engines": {
+    "node": "^22.0.0 || ^24.0.0"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "build": "node scripts/build.js",
+    "db:init": "node --env-file-if-exists=.env scripts/init-db.js",
+    "test": "node --test test/integration.test.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "helmet": "^8.3.0",
+    "mysql2": "^3.26.0",
+    "nodemailer": "^10.6.2"
+  }
+}
